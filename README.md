@@ -1,6 +1,6 @@
 # contrast-css
 
-純白 ⇄ 純黒のコントラストだけで組む、依存ゼロ・フレームワーク不問の単体CSSライブラリ。自作Webサイトで使用しているポートフォリオ・資料系の「コントラストテンプレート」から抽出した、33個の `.ct-*` クラス。
+純白 ⇄ 純黒のコントラストだけで組む、依存ゼロ・フレームワーク不問の単体CSSライブラリ。33個の `.ct-*` クラス。
 
 ## 概要
 
@@ -27,7 +27,7 @@ CDN(公開後):
 <link rel="stylesheet" href="node_modules/contrast-css/contrast.css">
 ```
 
-紙面を `<section class="ct-paper-white">` と `<section class="ct-paper-black">` で交互に敷くと、トークンが紙面ごとに反転。黒紙面では反転ブロック(`.ct-em` など)が自動的に白地黒字になる、ね。
+紙面を `<section class="ct-paper-white">` と `<section class="ct-paper-black">` で交互に敷くと、トークンが紙面ごとに反転。黒紙面では反転ブロック(`.ct-em` など)が自動的に白地黒字になる。
 
 ```html
 <section class="ct-paper-white">
