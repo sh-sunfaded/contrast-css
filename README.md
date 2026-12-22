@@ -1,40 +1,42 @@
 # contrast-css
 
-純白 ⇄ 純黒のコントラストだけで組む、依存ゼロ・フレームワーク不問の単体CSSライブラリ。33個の `.ct-*` クラス。
+English | [日本語](README.ja.md)
 
-## 概要
+A dependency-free, framework-agnostic standalone CSS library built solely with pure-white ⇄ pure-black contrast. 33 `.ct-*` classes.
 
-- 色は `#FFFFFF` / `#000000` のみ(階調は白黒の不透明度のみ)。例外色はエラー赤 `#DC2626` のみ
-- 角丸なし・影なし・グラデーションなし(`border-radius: 0` / `box-shadow: none` を明示)
-- 装飾は罫線と反転のみ。強調は色ではなく**反転**で行う
-- Tailwind等の依存なし。1ファイルを読み込むだけで動く
+## Overview
 
-## インストール
+- Colors are only `#FFFFFF` / `#000000` (gradations via black/white opacity only). The only exception color is error red `#DC2626`
+- No rounded corners, no shadows, no gradients (explicit `border-radius: 0` / `box-shadow: none`)
+- Decoration is limited to rules and inversion. Emphasis is done by **inversion**, not color
+- No dependencies such as Tailwind. Works by loading a single file
+
+## Installation
 
 ```sh
 npm install contrast-css
 ```
 
-CDN(公開後):
+CDN (after publication):
 
 ```html
 <link rel="stylesheet" href="https://unpkg.com/contrast-css@latest/contrast.css">
 ```
 
-## 使い方
+## Usage
 
 ```html
 <link rel="stylesheet" href="node_modules/contrast-css/contrast.css">
 ```
 
-紙面を `<section class="ct-paper-white">` と `<section class="ct-paper-black">` で交互に敷くと、トークンが紙面ごとに反転。黒紙面では反転ブロック(`.ct-em` など)が自動的に白地黒字になる。
+Alternately laying out the page with `<section class="ct-paper-white">` and `<section class="ct-paper-black">` inverts the tokens per paper. On the black paper, inversion blocks (`.ct-em` etc.) automatically become white background with black text.
 
 ```html
 <section class="ct-paper-white">
   <div class="ct-container">
     <p class="ct-label">LABEL</p>
-    <h2 class="ct-h2">大見出し<span class="ct-em">反転強調</span></h2>
-    <p class="ct-sub">階調は白黒の不透明度のみ。</p>
+    <h2 class="ct-h2">Major heading<span class="ct-em">inverted emphasis</span></h2>
+    <p class="ct-sub">Gradations via black/white opacity only.</p>
   </div>
 </section>
 
@@ -42,45 +44,45 @@ CDN(公開後):
   <div class="ct-container">
     <div class="ct-rule"></div>
     <ul class="ct-rows">
-      <li>上下太罫の1行リスト</li>
+      <li>One-line list with thick top/bottom rules</li>
     </ul>
   </div>
 </section>
 ```
 
-## クラス一覧
+## Class list
 
-| クラス | 役割 |
+| Class | Role |
 | --- | --- |
-| `.ct-paper-white` / `.ct-paper-black` | 紙面トークン(背景・文字・罫・反転を一括定義) |
-| `.ct-container` | 中央寄せコンテナ |
-| `.ct-section` | セクション縦幅 |
-| `.ct-grid-2` / `.ct-grid-4` | 2段 / 4段グリッド |
-| `.ct-h1` / `.ct-h2` / `.ct-h3` | 見出し(serif極太・追い込み) |
-| `.ct-label` | ラベル(mono・字間広) |
-| `.ct-mono` | 等幅 |
-| `.ct-ruby` | ルビ |
-| `.ct-sub` | 副本文(不透明度0.6) |
-| `.ct-rule` | 太罫(4px) |
-| `.ct-frame` | 額縁(4px) |
-| `.ct-outline` | 小枠(2px) |
-| `.ct-rows` | 上下太罫の1行リスト |
-| `.ct-pitch` | 左太罫ピッチ |
-| `.ct-lined` | 細罫連続リスト |
-| `.ct-em` | 反転強調スパン |
-| `.ct-band` | タグライン帯 |
-| `.ct-chip` / `.ct-badge` | チップ・バッジ(反転) |
-| `.ct-pairs` | 対立ペアのリスト |
-| `.ct-facts` | FACTS定義リスト |
-| `.ct-table` | 枠付き表 |
-| `.ct-input` / `.ct-select` / `.ct-textarea` | フォーム部品 |
-| `.ct-btn` / `.ct-btn-solid` | ボタン(枠 / 反転) |
-| `.ct-error` | エラー(唯一の例外色) |
-| `.ct-reveal` | 出現演出(`.is-shown` で表示) |
+| `.ct-paper-white` / `.ct-paper-black` | Paper tokens (bulk-defines background, text, rules, inversion) |
+| `.ct-container` | Centered container |
+| `.ct-section` | Vertical section spacing |
+| `.ct-grid-2` / `.ct-grid-4` | 2-column / 4-column grid |
+| `.ct-h1` / `.ct-h2` / `.ct-h3` | Headings (extra-bold serif, tight tracking) |
+| `.ct-label` | Label (mono, wide letter-spacing) |
+| `.ct-mono` | Monospace |
+| `.ct-ruby` | Ruby annotation |
+| `.ct-sub` | Sub-text (opacity 0.6) |
+| `.ct-rule` | Thick rule (4px) |
+| `.ct-frame` | Frame (4px) |
+| `.ct-outline` | Small outline (2px) |
+| `.ct-rows` | One-line list with thick top/bottom rules |
+| `.ct-pitch` | Thick left rule pitch |
+| `.ct-lined` | Continuous thin-ruled list |
+| `.ct-em` | Inversion emphasis span |
+| `.ct-band` | Tagline band |
+| `.ct-chip` / `.ct-badge` | Chip / badge (inverted) |
+| `.ct-pairs` | List of opposing pairs |
+| `.ct-facts` | FACTS definition list |
+| `.ct-table` | Bordered table |
+| `.ct-input` / `.ct-select` / `.ct-textarea` | Form components |
+| `.ct-btn` / `.ct-btn-solid` | Button (outline / inverted) |
+| `.ct-error` | Error (the only exception color) |
+| `.ct-reveal` | Appearance animation (shown with `.is-shown`) |
 
-## 出現演出(省略JS)
+## Appearance animation (optional JS)
 
-`.ct-reveal` はCSSのみでは動かないので、必要なら次のスニペットを `<script>` に写す。しきい値0.15・一度きりで、`prefers-reduced-motion` にもCSS側で対応済み。
+`.ct-reveal` does not work with CSS alone, so if needed, copy the following snippet into a `<script>`. Threshold 0.15, once only, and `prefers-reduced-motion` is already handled on the CSS side.
 
 ```js
 const io = new IntersectionObserver(function (entries) {
@@ -96,38 +98,38 @@ document.querySelectorAll(".ct-reveal").forEach(function (el) {
 });
 ```
 
-## Tailwind対照(設計出典)
+## Tailwind comparison (design source)
 
-このライブラリはTailwind CSS製テンプレートから抽出しており、主要クラスの元ユーティリティは次の通り。
+This library was extracted from a Tailwind CSS template; the original utilities for the major classes are as follows.
 
-| contrast.css | 元Tailwindユーティリティ |
+| contrast.css | Original Tailwind utility |
 | --- | --- |
 | `.ct-paper-white` / `.ct-paper-black` | `bg-white text-black` / `bg-black text-white` |
 | `.ct-container` | `max-w-4xl mx-auto px-6` |
 | `.ct-section` | `py-16 md:py-24` |
 | `.ct-h1` | `font-serif font-black leading-none tracking-tight text-6xl md:text-9xl` |
-| `.ct-h2` | 同上 `text-4xl md:text-6xl` |
-| `.ct-h3` | 同上 `text-3xl md:text-5xl` |
+| `.ct-h2` | Same as above `text-4xl md:text-6xl` |
+| `.ct-h3` | Same as above `text-3xl md:text-5xl` |
 | `.ct-label` | `font-mono text-xs tracking-widest` |
 | `.ct-sub` | `text-black/60` / `text-white/60` |
-| `.ct-em` | `bg-black text-white px-2`(黒紙面では白地黒字) |
+| `.ct-em` | `bg-black text-white px-2` (white bg black text on black paper) |
 | `.ct-band` | `bg-black text-white px-4 py-2 font-bold` |
 | `.ct-frame` | `border-4` |
 | `.ct-outline` | `border-2` |
 | `.ct-rule` | `border-b-4` |
 | `.ct-rows` | `border-y-4 divide-y-2` |
 | `.ct-pitch` | `border-l-4 pl-4` |
-| `.ct-input` 等 | `border-2 px-3 py-2` |
+| `.ct-input` etc. | `border-2 px-3 py-2` |
 | `.ct-error` | `text-red-600 font-bold` |
 
-## 規約
+## Conventions
 
-- 紙面は純白 ⇄ 純黒の交互。色は `#FFF` / `#000` のみ
-- 階調は白黒の不透明度のみ。例外色はエラー赤 `#DC2626` のみ
-- 角丸なし(`border-radius: 0`)。影なし。太罫4px・細罫2px
-- 大見出しは serif 極太、ラベル・数値は mono
-- 無限アニメーション禁止(出現は一度きりのフェード `.ct-reveal` のみ)
+- Papers alternate pure white ⇄ pure black. Colors are only `#FFF` / `#000`
+- Gradations via black/white opacity only. The only exception color is error red `#DC2626`
+- No rounded corners (`border-radius: 0`). No shadows. Thick rules 4px, thin rules 2px
+- Major headings in extra-bold serif; labels and numbers in mono
+- No infinite animations (appearances are a one-time fade via `.ct-reveal` only)
 
-## ライセンス
+## License
 
-MIT([LICENSE](LICENSE)を参照)。
+MIT (see [LICENSE](LICENSE)).
